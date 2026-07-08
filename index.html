@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniSwap</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">UniSwap</div>
+        <div class="nav-right">
+            <button id="btn-home" onclick="showTab('home', this)" class="active">Home</button>
+            <button id="btn-post" onclick="showTab('post', this)">Post Offer</button>
+            <button id="btn-pool" onclick="goToPool(this)">Available Offers</button>
+            <button id="btn-dash" onclick="switchDashboard(this)">My Dashboard</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div id="home" class="view active" style="text-align: center; padding: 60px 0;">
+            <h1>Swap Peer-to-Peer</h1>
+            <p style="color: #dee3e8; margin-top: 10px; line-height: 1.6;">No fees. Trade items straight with other members instantly.</p>
+        </div>
+
+     
+        <div id="post" class="view">
+            <div class="card">
+                <h2 style="margin-bottom: 10px;">New Trade Request</h2>
+                <input type="text" id="name" placeholder="Your Name">
+                <input type="text" id="phone" placeholder="Phone Number">
+                <input type="text" id="loc" placeholder="Your Location (e.g. Library)">
+                <select id="have"><option>Laptop</option><option>Bike</option><option>Guitar</option></select>
+                <select id="want"><option>Bike</option><option>Laptop</option><option>Guitar</option></select>
+                <button onclick="saveOffer()">Submit Offer</button>
+            </div>
+        </div>
+
+       
+        <div id="pool" class="view">
+            <h2 style="margin-bottom: 15px;">Market Liquidity</h2>
+            <div id="poolGrid"></div>
+        </div>
+
+        
+        <div id="dash" class="view">
+            <h2 style="margin-bottom: 15px;">My Dashboard</h2>
+            <div id="dashGrid"></div>
+        </div>
+    </div>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>
